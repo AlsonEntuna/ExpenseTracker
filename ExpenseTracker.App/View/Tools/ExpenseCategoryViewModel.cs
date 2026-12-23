@@ -63,8 +63,9 @@ namespace ExpenseTracker.View.Tools
         }
         private void RemoveExpenseCategory()
         {
-            ExpenseCategories.Remove(_selectedExpenseCategory);
             DataManager.Instance.RemoveExpenseCategory(_selectedExpenseCategory.CategoryName);
+            // De-allocates
+            ExpenseCategories.Remove(_selectedExpenseCategory);
         }
 
         public void Save()

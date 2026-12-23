@@ -123,7 +123,22 @@ namespace ExpenseTracker.View.Templates
 
             if (SelectedDataEntries != null)
             {
-                SelectedDataEntries.ForEach(entry => Expense.Entries.Remove(entry));
+                // DataEntry.Equals compares IDs, so ObservableCollection.Remove can remove
+                // a different instance when legacy/imported data contains duplicate IDs.
+                foreach (DataEntry entry in SelectedDataEntries.ToList())
+                {
+                    int index = Expense.Entries
+                        .Select((candidate, candidateIndex) => new { candidate, candidateIndex })
+                        .Where(item => ReferenceEquals(item.candidate, entry))
+                        .Select(item => item.candidateIndex)
+                        .DefaultIfEmpty(-1)
+                        .First();
+
+                    if (index >= 0)
+                    {
+                        Expense.Entries.RemoveAt(index);
+                    }
+                }
                 SelectedDataEntries.Clear();
             }
         }
