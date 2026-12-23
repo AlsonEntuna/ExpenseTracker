@@ -265,13 +265,16 @@
                 </Setter>
             </Trigger>
             <Trigger Property="IsSelected" Value="False">
-                <Setter TargetName="Border" Property="Background" Value="{DynamicResource Brush.Item.Unselected}" />
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource Brush.Main.Background.Alt}" />
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Main.Text.Alt}" />
                 <Setter TargetName="Border" Property="Margin" Value="0,3,-1,0" />
                 <Setter TargetName="Border" Property="CornerRadius" Value="10" />
                 <Setter TargetName="Border" Property="BorderThickness" Value="1" />
                 <Setter TargetName="BorderTop" Property="Opacity" Value="1" />
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Border" Property="Background" Value="{DynamicResource Brush.Item.Selected}" />
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Main.Text}" />
                 <Setter TargetName="Border" Property="Margin" Value="-1,0,-1,0" />
                 <Setter TargetName="BorderTopLeft" Property="Opacity" Value="1" />
                 <Setter TargetName="BorderRight" Property="Opacity" Value="1" />
